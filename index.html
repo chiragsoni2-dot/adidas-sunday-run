@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Adidas Sunday Run Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#0b0b0b;--bg:#f2f2f0;--card:#fff;--line:#d9d9d6;--mute:#6b6b68;--g:#14a44d;--gd:#0c7a37;--gl:#e4f6ea;--r:#e0242b;--rd:#a9151b;--rl:#fde6e6;--y:#f3d03e}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-user-select:none;user-select:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.hide{display:none!important}
+header{background:var(--ink);color:#fff;padding:22px clamp(16px,3vw,40px) 20px}
+.hrow{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1500px;margin:auto}
+.stripes{display:flex;gap:5px;margin-bottom:12px}.stripes i{width:30px;height:6px;background:#fff;transform:skewX(-30deg)}
+h1{margin:0;font-weight:900;font-stretch:112%;font-size:clamp(28px,4.2vw,52px);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
+.sub{margin:8px 0 0;font-size:clamp(15px,1.7vw,20px);color:#cfcfcf;font-weight:500}
+.cap{display:inline-block;margin-top:10px;background:#fff;color:var(--ink);font-weight:800;font-stretch:115%;font-size:13px;padding:5px 12px;border-radius:3px;text-transform:uppercase}
+.live{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:flex;flex-direction:column;align-items:flex-start;min-width:92px;padding:8px 14px;border-radius:10px;background:#1d1d1d}
+.pill b{font-size:clamp(22px,2.6vw,32px);font-weight:900;font-stretch:110%;line-height:1}
+.pill span{font-size:12px;color:#bdbdbd;margin-top:3px}
+.pill.p b{color:#4fd685}.pill.a b{color:#ff6b6b}
+.bar{max-width:1500px;margin:auto;padding:14px clamp(16px,3vw,40px) 6px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:46px;padding:0 18px;border-radius:999px;background:#fff;border:2px solid var(--line);font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.find{flex:1 1 220px;min-height:46px;border-radius:999px;border:2px solid var(--line);padding:0 18px;font:inherit;font-size:16px;background:#fff;-webkit-user-select:text;user-select:text}
+.sync{font-size:13px;color:var(--mute);margin-left:auto;display:flex;align-items:center;gap:6px}
+.sync i{width:9px;height:9px;border-radius:50%;background:#aaa}.sync.on i{background:var(--g)}.sync.off i{background:var(--r)}
+main{max-width:1500px;margin:auto;padding:8px clamp(16px,3vw,40px) 140px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr))}
+.card{display:flex;align-items:center;gap:14px;min-height:78px;padding:12px 16px;background:var(--card);border:2px solid var(--line);border-radius:14px;text-align:left;transition:background .12s,border-color .12s,transform .08s}
+.card:active{transform:scale(.98)}
+.no{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg);font-weight:800;font-size:15px}
+.nm{flex:1;font-weight:700;font-size:clamp(17px,1.6vw,20px);line-height:1.2;overflow-wrap:anywhere}
+.st{flex:none;font-size:13px;font-weight:800;text-align:right;line-height:1.25}
+.card.present{background:var(--g);border-color:var(--gd);color:#fff}
+.card.present .no{background:rgba(255,255,255,.22)}
+.card.absent{background:var(--r);border-color:var(--rd);color:#fff}
+.card.absent .no{background:rgba(255,255,255,.22)}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:60px 10px;font-size:18px}
+.fab{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:6;background:var(--ink);color:#fff;border-radius:16px 0 0 16px;padding:22px 14px;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:900;font-stretch:115%;letter-spacing:.02em}
+.fab span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:17px;text-transform:uppercase}
+.fab svg{width:26px;height:26px}
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(10,10,10,.55);display:grid;place-items:center;padding:20px;animation:f .12s ease-out}
+.sheet{width:min(560px,100%);background:#fff;border-radius:22px;padding:26px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:u .16s ease-out}
+.sheet small{color:var(--mute);font-weight:700;font-size:14px}
+.sheet h2{margin:4px 0 6px;font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:900;font-stretch:105%;overflow-wrap:anywhere}
+.sheet p{margin:0 0 20px;color:var(--mute);font-size:15px;min-height:1.4em}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.big{min-height:84px;border-radius:16px;font-size:22px;font-weight:900;font-stretch:110%;color:#fff;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px}
+.big.pr{background:var(--g)}.big.ab{background:var(--r)}
+.big svg{width:28px;height:28px}
+.minor{display:flex;gap:12px;margin-top:12px}
+.minor button{flex:1;min-height:56px;border-radius:14px;border:2px solid var(--line);font-weight:700;font-size:17px}
+@keyframes f{from{opacity:0}}@keyframes u{from{transform:translateY(16px) scale(.98);opacity:0}}
+.sum{position:fixed;inset:0;z-index:15;background:var(--ink);color:#fff;overflow:auto;animation:f .15s ease-out}
+.sin{max-width:1200px;margin:auto;min-height:100%;padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;gap:clamp(14px,2.4vh,28px)}
+.sin h2{margin:0;font-size:clamp(30px,4.5vw,56px);font-weight:900;font-stretch:115%;line-height:1;text-transform:uppercase}
+.sin .sub{margin-top:8px}
+.shero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,4vw,48px);align-items:center;flex:1}
+.ring{position:relative;width:min(100%,400px,46vh);aspect-ratio:1;margin:auto}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:13}
+.ring .c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring .c b{font-size:clamp(52px,9vw,108px);font-weight:900;font-stretch:112%;line-height:.9}
+.ring .c span{color:#bdbdbd;font-size:clamp(14px,1.6vw,18px);margin-top:8px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tile{border-radius:18px;padding:clamp(16px,2.4vw,26px);background:#1b1b1b;display:flex;flex-direction:column;gap:6px}
+.tile b{font-size:clamp(40px,min(6vw,8vh),78px);font-weight:900;font-stretch:112%;line-height:.95}
+.tile span{font-size:clamp(15px,1.5vw,18px);font-weight:600;color:#d6d6d6}
+.tile em{font-style:normal;font-size:14px;color:#9a9a9a}
+.tile.t{background:#fff;color:var(--ink)}.tile.t span{color:#444}.tile.t em{color:#666}
+.tile.p{background:var(--g)}.tile.a{background:var(--r)}
+.tile.p span,.tile.a span,.tile.p em,.tile.a em{color:rgba(255,255,255,.9)}
+.track{height:16px;border-radius:99px;background:#2a2a2a;display:flex;overflow:hidden}
+.track i{display:block;height:100%;transition:width .3s}
+.back{align-self:center;min-height:72px;padding:0 40px;border-radius:999px;background:#fff;color:var(--ink);font-size:20px;font-weight:900;font-stretch:110%;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+.back svg{width:26px;height:26px}
+.last{color:#bdbdbd;font-size:15px;text-align:center}
+.be{max-width:1200px;margin:auto;padding:16px clamp(16px,3vw,40px) 60px}
+.betop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.betop h2{margin:0;font-size:22px;font-weight:900;font-stretch:108%}
+.dl{min-height:48px;padding:0 20px;border-radius:12px;background:#107c41;color:#fff;font-weight:800;display:flex;align-items:center;gap:8px}
+.dl svg{width:20px;height:20px}
+.dl[disabled]{opacity:.55}
+.sheetwrap{background:#fff;border:1px solid #c8c8c8;border-radius:8px;overflow:auto;max-height:calc(100vh - 290px)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid #d4d4d4;padding:9px 12px;text-align:left;white-space:nowrap}
+thead th{position:sticky;top:0;background:#111;color:#fff;font-weight:800;z-index:1}
+tbody tr:nth-child(even) td{background:#fafafa}
+td.c{text-align:center}
+td.pr{background:#c6efce!important;color:#006100;font-weight:700}
+td.ab{background:#ffc7ce!important;color:#9c0006;font-weight:700}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;z-index:30;font-weight:700;max-width:90vw}
+@media (max-width:640px){
+  .grid{--cols:1;gap:9px}
+  header{padding-top:16px}
+  .stripes{margin-bottom:8px}.stripes i{width:22px;height:5px}
+  .live{width:100%}.pill{flex:1;min-width:0;padding:7px 10px}
+  .card{min-height:68px}
+  .fab{top:auto;bottom:18px;right:16px;transform:none;border-radius:999px;flex-direction:row;padding:16px 22px}
+  .fab span{writing-mode:horizontal-tb;transform:none}
+  .shero{grid-template-columns:1fr}.ring{width:min(78vw,320px)}
+  .acts{grid-template-columns:1fr}.big{min-height:76px}
+  .sync{margin-left:0;width:100%}
+  table{font-size:14px}th,td{padding:8px}
+}
+@media (min-width:641px) and (max-width:1000px){.grid{--cols:2}}
+@media (min-width:1001px) and (max-width:1400px){.grid{--cols:3}}
+@media (min-width:1401px){.grid{--cols:4}}
+@media (min-width:641px) and (max-width:1000px) and (orientation:portrait){.shero{grid-template-columns:1fr}.ring{width:min(60vw,380px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div>
+      <div class="stripes"><i></i><i></i><i></i></div>
+      <h1>Adidas Sunday Run</h1>
+      <p class="sub">Sunday, 20 December, 2026</p>
+      <span class="cap" id="cap">Registration</span>
+    </div>
+    <div class="live" id="live">
+      <div class="pill"><b id="lt">0</b><span>Total</span></div>
+      <div class="pill p"><b id="lp">0</b><span>Present</span></div>
+      <div class="pill a"><b id="la">0</b><span>Absent</span></div>
+      <div class="pill"><b id="lw">0</b><span>Awaited</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="reg">
+  <div class="bar">
+    <div class="chips" id="chips">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="" aria-pressed="false">Awaited</button>
+      <button class="chip" data-f="present" aria-pressed="false">Present</button>
+      <button class="chip" data-f="absent" aria-pressed="false">Absent</button>
+    </div>
+    <input class="find" id="find" type="search" placeholder="Find a name (optional)" autocomplete="off" aria-label="Find a name">
+    <div class="sync" id="sync"><i></i><span>Connecting…</span></div>
+  </div>
+  <main><div class="grid" id="grid"><div class="empty">Loading participants…</div></div></main>
+  <button class="fab" id="fab" aria-label="Open summary">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+    <span>Summary</span>
+  </button>
+</section>
+
+<section id="be" class="hide">
+  <div class="be">
+    <div class="betop">
+      <div><h2>Backend sheet</h2><div class="note" id="bnote">Refreshes every few seconds as the desk marks people.</div></div>
+      <button class="dl" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>Download Excel</button>
+    </div>
+    <div class="sheetwrap"><table>
+      <thead><tr><th>Sr. No.</th><th>Name</th><th>Presence</th><th>Check-in time</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+  </div>
+</section>
+
+<div class="sum hide" id="sum" role="dialog" aria-label="Summary">
+  <div class="sin">
+    <div>
+      <div class="stripes"><i></i><i></i><i></i></div>
+      <h2>Run summary</h2>
+      <p class="sub">Adidas Sunday Run · Sunday, 20 December, 2026</p>
+    </div>
+    <div class="shero">
+      <div class="ring">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" stroke="#2a2a2a"/>
+          <circle id="rp" cx="60" cy="60" r="52" stroke="#14a44d" stroke-dasharray="0 999"/>
+          <circle id="ra" cx="60" cy="60" r="52" stroke="#e0242b" stroke-dasharray="0 999"/>
+        </svg>
+        <div class="c"><b id="spct">0%</b><span>checked in</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <div class="tiles">
+          <div class="tile t"><b id="st">0</b><span>Total participants</span><em>On the list</em></div>
+          <div class="tile p"><b id="sp">0</b><span>Participants present</span><em id="spp">0% of total</em></div>
+          <div class="tile a"><b id="sa">0</b><span>Participants absent</span><em id="sap">0% of total</em></div>
+          <div class="tile"><b id="sw">0</b><span>Participants awaited</span><em id="swp">0% of total</em></div>
+        </div>
+        <div class="track"><i id="bp" style="background:#14a44d;width:0"></i><i id="ba" style="background:#e0242b;width:0"></i></div>
+        <div class="last" id="slast"></div>
+      </div>
+    </div>
+    <button class="back" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M15 5l-7 7 7 7"/></svg>Go back to registrations</button>
+  </div>
+</div>
+
+<div id="modal"></div>
+<div id="toastbox"></div>
+
+<script>var API="https://script.google.com/macros/s/AKfycbw3FXwPLtK0WhVLaBixeSd5tqWCtPvuzyPh7sVPmm23_enJwdNXQvBOK6OfAw2GzNqtKQ/exec";var VIEW=(new URLSearchParams(location.search).get("view")||"")==="backend"?"backend":"";if(VIEW)document.title="Adidas Sunday Run Backend";</script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var people=new Map(),filter='all',q='',cards=new Map(),pending=new Map(),busy=new Set(),loaded=false;
+var isBackend=VIEW==='backend';
+
+function ingest(rows){
+  var seen=new Set();
+  rows.forEach(function(r){var id=String(r.row);seen.add(id);var v={sr:r.sr,name:r.name,status:r.status||'',time:r.time||'',row:r.row};
+    if(pending.has(id)){var p=pending.get(id);v.status=p.status;v.time=p.time}
+    people.set(id,v)});
+  Array.from(people.keys()).forEach(function(k){if(!seen.has(k))people.delete(k)});
+  loaded=true;
+}
+function istTime(){return new Date().toLocaleTimeString('en-US',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true})}
+function toast(t){var b=$('toastbox');b.innerHTML='<div class="toast">'+esc(t)+'</div>';clearTimeout(toast.t);toast.t=setTimeout(function(){b.innerHTML=''},2800)}
+function sorted(){return Array.from(people.entries()).sort(function(a,b){return a[1].row-b[1].row})}
+function counts(){var p=0,a=0;people.forEach(function(v){if(v.status==='present')p++;else if(v.status==='absent')a++});var t=people.size;return{t:t,p:p,a:a,w:t-p-a}}
+function cardInner(v){
+  var st=v.status==='present'?'Present<br>'+esc(v.time):v.status==='absent'?'Absent':'';
+  return '<span class="no">'+esc(v.sr)+'</span><span class="nm">'+esc(v.name)+'</span><span class="st">'+st+'</span>';
+}
+function visible(v){if(filter!=='all'&&(v.status||'')!==filter)return false;return !q||String(v.name).toLowerCase().indexOf(q)>=0}
+function renderGrid(){
+  var g=$('grid');cards.clear();
+  var rows=sorted().filter(function(e){return visible(e[1])});
+  if(!rows.length){g.innerHTML='<div class="empty">'+(people.size?'No names in this view.':(loaded?'No participants loaded yet.':'Loading participants…'))+'</div>';return}
+  g.innerHTML=rows.map(function(e){return '<button class="card '+(e[1].status||'')+'" data-id="'+esc(e[0])+'">'+cardInner(e[1])+'</button>'}).join('');
+  Array.prototype.forEach.call(g.children,function(el){cards.set(el.dataset.id,el)});
+}
+function patchCard(id){var v=people.get(id),el=cards.get(id);if(!v||!el||!visible(v)){renderGrid();return}el.className='card '+(v.status||'');el.innerHTML=cardInner(v)}
+function renderCounts(){var c=counts();$('lt').textContent=c.t;$('lp').textContent=c.p;$('la').textContent=c.a;$('lw').textContent=c.w;if(!$('sum').classList.contains('hide'))renderSummary()}
+function pct(n,t){return t?Math.round(n*100/t):0}
+function renderSummary(){
+  var c=counts(),C=2*Math.PI*52,fp=c.t?c.p/c.t:0,fa=c.t?c.a/c.t:0;
+  $('st').textContent=c.t;$('sp').textContent=c.p;$('sa').textContent=c.a;$('sw').textContent=c.w;
+  $('spp').textContent=pct(c.p,c.t)+'% of total';$('sap').textContent=pct(c.a,c.t)+'% of total';$('swp').textContent=pct(c.w,c.t)+'% of total';
+  $('spct').textContent=pct(c.p,c.t)+'%';
+  $('rp').setAttribute('stroke-dasharray',(fp*C)+' '+C);
+  $('ra').setAttribute('stroke-dasharray',(fa*C)+' '+C);$('ra').setAttribute('stroke-dashoffset',-(fp*C));
+  $('bp').style.width=fp*100+'%';$('ba').style.width=fa*100+'%';
+  $('slast').textContent=c.p?c.p+' of '+c.t+' runners checked in':'No check-ins yet';
+}
+var lastTable='';
+function renderTable(){
+  if(!isBackend)return;
+  var html=sorted().map(function(e){var v=e[1];var s=v.status==='present'?'Present':v.status==='absent'?'Absent':'';
+    return '<tr><td class="c">'+esc(v.sr)+'</td><td>'+esc(v.name)+'</td><td class="c '+(s==='Present'?'pr':s==='Absent'?'ab':'')+'">'+s+'</td><td class="c">'+(v.status==='present'?esc(v.time):'')+'</td></tr>'}).join('')||'<tr><td colspan="4" class="c">No participants loaded yet.</td></tr>';
+  if(html!==lastTable){$('tb').innerHTML=html;lastTable=html}
+}
+function renderAll(){if(isBackend)renderTable();else renderGrid();renderCounts()}
+
+var openId=null;
+function openSheet(id){
+  var v=people.get(id);if(!v)return;openId=id;
+  var now=v.status==='present'?'Marked present at '+v.time:v.status==='absent'?'Marked absent':'Not marked yet';
+  $('modal').innerHTML='<div class="scrim" id="scrim"><div class="sheet" role="dialog" aria-modal="true">'+
+    '<small>Sr. No. '+esc(v.sr)+'</small><h2>'+esc(v.name)+'</h2><p>'+esc(now)+'</p>'+
+    '<div class="acts"><button class="big pr" data-a="present"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M4 12.5l5 5L20 6.5"/></svg>Present</button>'+
+    '<button class="big ab" data-a="absent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6L6 18"/></svg>Absent</button></div>'+
+    '<div class="minor">'+(v.status?'<button data-a="clear">Clear mark</button>':'')+'<button data-a="cancel">Cancel</button></div></div></div>';
+}
+function closeSheet(){$('modal').innerHTML='';openId=null}
+$('modal').addEventListener('click',function(e){
+  if(e.target.id==='scrim'){closeSheet();return}
+  var b=e.target.closest('[data-a]');if(!b)return;
+  var a=b.dataset.a,id=openId;closeSheet();
+  if(a==='cancel'||!id)return;
+  mark(id,a==='clear'?'':a);
+});
+
+function mark(id,status){
+  var v=people.get(id);if(!v||(v.status||'')===status)return;
+  v.status=status;v.time=status==='present'?istTime():'';
+  pending.set(id,{status:v.status,time:v.time});
+  patchCard(id);renderCounts();
+  send(id);
+}
+function send(id,tries){
+  if(busy.has(id))return;
+  var p=pending.get(id),v=people.get(id);if(!p||!v)return;
+  busy.add(id);tries=tries||0;
+  api({action:'mark',row:v.row,name:v.name,status:p.status,time:p.time}).then(function(){
+    busy.delete(id);
+    var now=pending.get(id);
+    if(now&&now.status===p.status&&now.time===p.time)pending.delete(id);else send(id);
+    setSync('on','Saved to sheet');
+  }).catch(function(err){
+    busy.delete(id);
+    if(tries<3){setTimeout(function(){send(id,tries+1)},800*(tries+1));return}
+    setSync('off','Not saving · check internet');toast('Could not save '+v.name+'. It will retry when you tap again.');
+  });
+}
+function api(body){
+  return fetch(API,{method:'POST',credentials:'omit',redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)})
+    .then(function(r){return r.json()}).then(function(j){if(!j||!j.ok)throw new Error(j&&j.error||'failed');return j});
+}
+function fetchRows(){
+  return fetch(API+'?api=data&t='+Date.now(),{credentials:'omit',redirect:'follow'}).then(function(r){return r.json()})
+    .then(function(j){if(!j||!j.ok)throw new Error(j&&j.error||'failed');return j.rows});
+}
+
+function setSync(k,t){var s=$('sync');if(!s)return;s.className='sync '+k;s.querySelector('span').textContent=t}
+
+var polling=false;
+function poll(){
+  if(polling||document.hidden)return;polling=true;
+  fetchRows().then(function(rows){polling=false;
+    var before=JSON.stringify(sorted());ingest(rows);
+    if(JSON.stringify(sorted())!==before)renderAll();
+    if(!pending.size)setSync('on','Live · synced');
+  }).catch(function(){polling=false;setSync(loaded?'off':'',loaded?'Offline · will retry':'Connecting…')});
+}
+
+$('grid').addEventListener('click',function(e){var c=e.target.closest('.card');if(c)openSheet(c.dataset.id)});
+$('chips').addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;filter=c.dataset.f;Array.prototype.forEach.call($('chips').children,function(x){x.setAttribute('aria-pressed',x===c)});renderGrid()});
+$('find').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();renderGrid()});
+var scrollY0=0;
+$('fab').addEventListener('click',function(){scrollY0=window.scrollY;renderSummary();$('sum').classList.remove('hide');document.body.style.overflow='hidden';$('sum').scrollTop=0});
+$('back').addEventListener('click',function(){$('sum').classList.add('hide');document.body.style.overflow='';window.scrollTo(0,scrollY0)});
+addEventListener('keydown',function(e){if(e.key==='Escape'){if(openId)closeSheet();else if(!$('sum').classList.contains('hide'))$('back').click()}});
+
+$('dl').addEventListener('click',function(){
+  var btn=$('dl');btn.disabled=true;
+  var go=function(){
+    var wb=new ExcelJS.Workbook(),ws=wb.addWorksheet('Registrations',{views:[{state:'frozen',ySplit:4}]});
+    ws.columns=[{width:10},{width:36},{width:16},{width:18}];
+    ws.mergeCells('A1:D1');ws.getCell('A1').value='Adidas Sunday Run · Registrations';
+    ws.getCell('A1').font={bold:true,size:16,color:{argb:'FFFFFFFF'}};ws.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0B0B0B'}};
+    ws.getRow(1).height=28;ws.getCell('A1').alignment={vertical:'middle',horizontal:'left',indent:1};
+    var c=counts();
+    ws.mergeCells('A2:D2');ws.getCell('A2').value='Sunday, 20 December, 2026   |   Total '+c.t+'   Present '+c.p+'   Absent '+c.a+'   Awaited '+c.w+'   |   Exported '+istTime()+' IST';
+    ws.getCell('A2').font={size:11,color:{argb:'FF444444'}};
+    var hr=ws.getRow(4);hr.values=['Sr. No.','Name','Presence','Check-in time'];hr.height=22;
+    hr.eachCell(function(cl){cl.font={bold:true,color:{argb:'FFFFFFFF'}};cl.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF0B0B0B'}};cl.alignment={vertical:'middle',horizontal:'center'}});
+    var thin={style:'thin',color:{argb:'FFBFBFBF'}};
+    sorted().forEach(function(e,i){var v=e[1];
+      var s=v.status==='present'?'Present':v.status==='absent'?'Absent':'';
+      var r=ws.addRow([isNaN(Number(v.sr))?v.sr:Number(v.sr),v.name,s,v.status==='present'?v.time:'']);
+      r.eachCell({includeEmpty:true},function(cl,n){cl.border={top:thin,left:thin,bottom:thin,right:thin};cl.alignment={vertical:'middle',horizontal:n===2?'left':'center'};if(i%2)cl.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF7F7F7'}}});
+      var pc=r.getCell(3);
+      if(s==='Present'){pc.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFC6EFCE'}};pc.font={bold:true,color:{argb:'FF006100'}}}
+      if(s==='Absent'){pc.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFFFC7CE'}};pc.font={bold:true,color:{argb:'FF9C0006'}}}
+    });
+    ws.autoFilter={from:'A4',to:'D4'};
+    return wb.xlsx.writeBuffer().then(function(buf){
+      var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+      a.download='Adidas Sunday Run - Registrations.xlsx';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000);
+    });
+  };
+  var p=window.ExcelJS?Promise.resolve():new Promise(function(res,rej){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js';s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+  p.then(go).catch(function(){toast('Could not make the Excel file. Try again.')}).then(function(){btn.disabled=false});
+});
+
+$('reg').classList.toggle('hide',isBackend);$('be').classList.toggle('hide',!isBackend);
+$('cap').textContent=isBackend?'Backend sheet · Live':'Registration';
+if(isBackend){var sy=$('sync');sy.style.marginTop='6px';$('bnote').after(sy)}
+renderAll();poll();
+setInterval(poll,5000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)poll()});
+})();
+</script>
+</body>
+</html>
